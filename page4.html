@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>11 Types in Big Cards</title>
+    <script src="script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c1: #0a1a2e;
+            --c2: #112f5c;
+            --c3: #1c4a88;
+            --c4: #258fb3;
+            --c5: #4fd9e3;
+            --light: #d9faff;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: var(--c1);
+            font-family: 'Outfit', sans-serif;
+            color: var(--light);
+        }
+
+        .container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2vh;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            font-size: 8vh;
+            text-align: center;
+            margin-bottom: 1vh;
+            background: linear-gradient(120deg, var(--c2), var(--c4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            text-align: center;
+            font-size: 2.5vh;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 3vh;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2vh;
+            width: 100%;
+            height: 80%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 1.5vh;
+            padding: 2vh;
+            box-shadow: 0 0 2vh rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 1.5vh;
+            font-size: 5vh;
+            /* Large readable text */
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-0.5vh);
+            box-shadow: 0 0 3vh rgba(0, 0, 0, 0.6);
+        }
+
+        /* Cool animated bullet */
+        .bullet {
+            flex-shrink: 0;
+            width: 2.2vh;
+            height: 2.2vh;
+            border-radius: 50%;
+            background: linear-gradient(120deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+            background-size: 300% 300%;
+            animation: gradientMove 3s infinite alternate ease-in-out;
+            box-shadow: 0 0 1vh var(--c4);
+            /* font-size: 5vh; */
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Responsive for smaller screens */
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card {
+                font-size: 2.5vh;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Names of 11 Types</h2>
+
+        <div class="grid">
+            <div class="card">
+                <div class="bullet"></div>With Ghunnah
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Without Ghunnah
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Taam (Kamil)
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Naqis
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Shafawi (Meem Saakin)
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Mutamatsilain Sagheer
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Mutamatsilain Kabir
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Mutamatsilain Mutlak
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Mutganis
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Mutaqaribain
+            </div>
+            <div class="card">
+                <div class="bullet"></div>Mutaqaraibain
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

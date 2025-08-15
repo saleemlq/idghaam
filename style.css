@@ -1,0 +1,178 @@
+:root {
+    /* Example: Electric Blue set */
+    /* --c1: #0a0e2e;
+            --c2: #112b5c;
+            --c3: #1c4a88;
+            --c4: #256eb3;
+            --c5: #4fa4e3;
+            --light: #d9e8ff; */
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    color: var(--light);
+    background: var(--c1);
+    overflow: hidden;
+}
+
+@font-face {
+    font-family: 'MuhammadiQuranic';
+    src: url('./fonts/muhammadi-quranic-fonts.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.english {
+    font-family: 'Outfit', sans-serif;
+}
+
+.arabic {
+    font-family: 'MuhammadiQuranic', serif;
+    direction: rtl;
+}
+
+.scene {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(120deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+    background-size: 400% 400%;
+    animation: wash 20s ease-in-out infinite;
+    filter: brightness(85%) saturate(110%);
+}
+
+.wrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 6vmin;
+    isolation: isolate;
+}
+
+.card {
+    position: relative;
+    width: min(92vw, 1400px);
+    min-height: 60vh;
+    border-radius: 3rem;
+    padding: clamp(2rem, 4vw, 5rem);
+    backdrop-filter: blur(12px) saturate(130%);
+    background: rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, .5),
+        inset 0 0 0 1px rgba(255, 255, 255, .05);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    padding: 3px;
+    background: conic-gradient(from var(--a, 0deg),
+            var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c1));
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin 16s linear infinite;
+    opacity: .6;
+}
+
+h1 {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 9vw, 12rem);
+    background: linear-gradient(90deg, var(--light), var(--c5));
+    -webkit-background-clip: text;
+    color: transparent;
+    transition: transform .6s, letter-spacing .6s;
+}
+
+h1:hover {
+    transform: translateY(-2px) scale(1.02);
+    letter-spacing: .01em;
+    text-shadow: 0 0 14px var(--c5);
+}
+
+p.tagline {
+    margin: clamp(1rem, 3vmin, 2.5rem) 0 0;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 3.6vw, 3.2rem);
+    opacity: .85;
+}
+
+@keyframes wash {
+    0% {
+        background-position: 0% 50%
+    }
+
+    50% {
+        background-position: 100% 50%
+    }
+
+    100% {
+        background-position: 0% 50%
+    }
+}
+
+@keyframes spin {
+    0% {
+        --a: 0deg
+    }
+
+    100% {
+        --a: 360deg
+    }
+}
+
+.inline-card {
+    display: inline-block;
+    /* so padding works but stays inline */
+    padding: .2em .5em;
+    border-radius: .6em;
+    transition: box-shadow .2s ease, transform .08s ease, background .2s ease, color .2s ease;
+}
+
+/* Hover / focus: light “card” + gradient text */
+.inline-card:hover,
+.inline-card:focus-visible {
+    /* two layers: 1) gradient for text, 2) light bg for the card */
+    background-image:
+        linear-gradient(120deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5)),
+        linear-gradient(var(--light), var(--light));
+    -webkit-background-clip: text, padding-box;
+    background-clip: text, padding-box;
+    -webkit-text-fill-color: transparent;
+    /* show the gradient through the glyphs */
+    color: transparent;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+    transform: translateY(-1px);
+    text-decoration: none;
+    cursor: default;
+}
+
+/* Optional: nicer keyboard focus when not hovered */
+.inline-card:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--c3) 45%, black 0%);
+    outline-offset: 2px;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .inline-card {
+        transition: none;
+    }
+}
